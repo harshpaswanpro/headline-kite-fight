@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Headline kite fight</title>
+<meta name="description" content="A kite fight over Jaipur. Each kite carries a real headline. Guess which one readers clicked, then plan an honest message test.">
+<style>
+:root{--ink:#27184a;--soft:#5f5578;--pink:#c2185b;--teal:#00695f;--sun:#ffc21f;--line:#e2dcec;--pale:#f1edf7}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#8ec7dd;color:var(--ink);font:16px/1.45 "Trebuchet MS","Nirmala UI","Kohinoor Devanagari","Noto Sans Devanagari",sans-serif}
+[hidden]{display:none!important}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0;cursor:grab}#gl:active{cursor:grabbing}
+button,select,textarea,input{font:inherit;color:inherit}button{border:0;background:var(--pale);border-radius:9px;padding:9px 15px;cursor:pointer;font-weight:700}button:hover{background:#e2daf0}
+button.go{background:var(--pink);color:#fff}button.go:hover{background:#d92a6e}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header{position:fixed;z-index:5;left:18px;right:18px;top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;pointer-events:none}header>*{pointer-events:auto}
+header b{font-size:20px;background:var(--ink);color:#fff;padding:9px 15px;border-radius:9px}nav{display:flex;gap:4px;background:#fff;padding:5px;border-radius:12px;box-shadow:0 5px 20px #27184a40}nav button{background:none;padding:8px 13px}nav button[aria-current=true]{background:var(--ink);color:#fff}
+#panel{position:fixed;z-index:4;left:18px;top:78px;width:410px;max-height:calc(100% - 96px);overflow:auto;background:#fff;border-radius:14px;padding:19px 22px 20px;box-shadow:0 8px 30px #27184a45}
+#ring{position:fixed;z-index:4;left:50%;bottom:20px;width:min(1060px,calc(100% - 36px));transform:translateX(-50%)}
+#ring .two{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.card{background:#fff;border-radius:14px;padding:16px 18px;text-align:left;font-weight:400;border-top:9px solid var(--pink);box-shadow:0 8px 26px #27184a45;font-size:20px;line-height:1.3;display:flex;flex-direction:column;justify-content:space-between;gap:9px}button.card:hover{background:#fff6da}.card.b{border-color:#ffa000}.card.lost{color:#7a7290}.card small{font-size:14px;color:var(--soft)}.card strong{font-size:31px;line-height:1}
+.mid{align-self:center;background:var(--ink);color:#fff;max-width:128px;padding:14px;line-height:1.2}.mid:hover{background:#44307a}
+#ask,#say{background:var(--ink);color:#fff;border-radius:14px;padding:11px 18px;margin:0 auto 12px;width:fit-content;max-width:100%;font-size:18px;text-align:center}#say{display:flex;gap:16px;align-items:center;text-align:left}#say p{margin:0}
+#cry{position:fixed;z-index:6;left:0;right:0;top:20%;text-align:center;font-size:88px;font-weight:700;color:#fff;text-shadow:0 4px 0 var(--pink),0 10px 34px #27184a99;pointer-events:none;opacity:0}#cry.on{animation:cry 1.5s ease-out}@keyframes cry{0%{opacity:0;transform:scale(.4) rotate(-7deg)}18%{opacity:1;transform:scale(1.08) rotate(-4deg)}75%{opacity:1;transform:rotate(-4deg)}100%{opacity:0;transform:translateY(-34px) rotate(-4deg)}}
+h1{font-size:34px;line-height:1.08;margin:0 0 10px;text-wrap:balance}h2{font-size:24px;line-height:1.15;margin:0 0 9px;text-wrap:balance}h3{font-size:17px;margin:20px 0 6px}p{margin:0 0 12px}.soft{color:var(--soft)}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}label.s{display:grid;grid-template-columns:1fr auto;margin:9px 0}label.s input{grid-column:1/-1}label.s b{font-variant-numeric:tabular-nums}input[type=range]{accent-color:var(--pink);width:100%;height:24px;margin:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.big{display:block;font-size:35px;font-weight:700;line-height:1.1}.good{color:var(--teal)}.bad{color:var(--pink)}
+.list{margin:0 -8px}.list button{display:grid;grid-template-columns:1fr auto;width:100%;background:none;font-weight:400;text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);border-radius:0}.list button:hover,.list button[aria-pressed=true]{background:var(--pale)}.list b{font-variant-numeric:tabular-nums}
+textarea,select,input[type=text]{width:100%;border:1.5px solid #bcb1d1;border-radius:9px;padding:8px 10px;background:#fff;resize:vertical}label.f{display:block;margin:10px 0 3px;font-weight:700}.flag{margin:5px 0 0;color:var(--pink)}.fine{margin:5px 0 0;color:var(--teal)}
+.log{border-top:1px solid var(--line);padding:10px 0}.log p{margin:3px 0}
+.tag{position:fixed;z-index:2;left:0;top:0;background:#fff;border-radius:7px;padding:2px 9px;font-size:14px;line-height:1.25;text-align:center;white-space:nowrap;pointer-events:none;box-shadow:0 2px 9px #27184a55;will-change:transform}.tag b{display:block;font-size:18px}.tag.me{background:var(--ink);color:#fff}
+a{color:#7a1149}
+@media(max-width:1000px){header b{display:none}header{justify-content:center}#panel{width:350px}.card{font-size:17px}}
+@media(max-width:720px){header{left:0;right:0;top:auto;bottom:0}nav{width:100%;border-radius:0;gap:0}nav button{flex:1;font-size:13px;line-height:1.15;padding:8px 2px}
+#panel{left:8px;right:8px;top:auto;bottom:64px;width:auto;max-height:54%;padding:14px 16px;font-size:15px}#ring{bottom:66px;width:calc(100% - 16px)}#ring .two{grid-template-columns:1fr;gap:8px}.card{font-size:16px;padding:10px 14px;gap:5px;border-top-width:6px}.card strong{font-size:23px}.mid{max-width:none;width:100%;padding:10px;order:3}#ask,#say{font-size:15px;padding:9px 13px;margin-bottom:8px}#cry{font-size:54px}h1{font-size:27px}h2{font-size:20px}.tag{font-size:12px;padding:1px 6px}.tag b{font-size:14px}.big{font-size:27px}}
+@media(prefers-reduced-motion:reduce){#cry.on{animation-duration:1.5s;animation-timing-function:steps(1)}}
+</style></head><body>
+<canvas id="gl" tabindex="0" aria-label="Kites over the rooftops of Jaipur. Arrow keys turn the view, plus and minus zoom."></canvas>
+<div id="tags"></div><div id="cry" lang="hi" aria-hidden="true">वो काटा!</div>
+<header><b>Headline kite fight</b><nav aria-label="Pages"><button data-m="fight">Kite fight</button><button data-m="twins">False winners</button><button data-m="words">What words do</button><button data-m="plan">Size a test</button><button data-m="write">Write a test</button></nav></header>
+<section id="panel" aria-live="polite" hidden></section>
+<section id="ring" aria-live="polite" hidden></section>
+<script>
+"use strict";
+const D=/*DATA*/null;
+const $=s=>document.querySelector(s),calm=matchMedia("(prefers-reduced-motion: reduce)").matches,TAU=Math.PI*2;
+const n0=v=>Math.round(v).toLocaleString("en-US"),n1=v=>v.toFixed(1),sg=v=>{v=Math.round(v);return(v>0?"+":v<0?"\u2212":"")+Math.abs(v)+"%"},clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const phone=()=>innerWidth<=720;
+
+/* ---------- the same sums as planner.py and copycheck.py ---------- */
+const LARGEST={2:.5642,3:.8463,4:1.0294,5:1.1630,6:1.2672};
+function peopleEach(rate,lift,noise){const b=rate*(1+lift);return Math.ceil(noise**2*(1.96+.8416)**2*(rate*(1-rate)+b*(1-b))/(b-rate)**2)}
+function expect(people,m,rate,spread,noise){const e=noise**2*(1-rate)/(people/m*rate),t=Math.sqrt(spread**2+e);return{promised:100*Math.expm1(LARGEST[m]*t),delivered:100*Math.expm1(LARGEST[m]*spread**2/t)}}
+const tidy=s=>s.replaceAll("\u2019","'").toLowerCase().replace(/\s+/g," ").trim(),EXAMS=["RPSC","REET","RSSB","CET","NEET","PYQ","PYQS","MCQ","MCQS"];
+function check(text){const low=tidy(text),out=[];for(const r of D.rules){const w=r.words.filter(x=>low.includes(tidy(x)));if(w.length)out.push({name:r.name,why:r.why,words:w})}
+if(text.includes("!"))out.push({name:"Shouting",why:"In the real tests, headlines with an exclamation mark got fewer clicks.",words:["!"]});
+const caps=(text.match(/\b[A-Z]{3,}\b/g)||[]).filter(w=>!EXAMS.includes(w));if(caps.length)out.push({name:"Shouting",why:"In the real tests, words in capitals did not help.",words:caps});return out}
+
+/* ---------- state ---------- */
+const S={mode:"fight",round:-1,score:0,told:null,eve:0,eveTo:0,t:0,word:-1,limit:1.96,lamps:0,bad:[false,false],rate:5,lift:20,m:2,daily:2000,noise:D.twins.noise};
+const CAM={t:[0,7.6,-14],yaw:0,pitch:-.17,d:24,to:null};let W=0,H=0,sx=0,sy=0;
+
+/* ---------- maths ---------- */
+const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s}return o};
+const nrm=a=>{const l=Math.hypot(...a);return a.map(x=>x/l)},sub=(a,b)=>a.map((x,i)=>x-b[i]),crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const look=(e,t)=>{const f=nrm(sub(e,t)),r=nrm(crs([0,1,0],f)),u=crs(f,r);return{m:new Float32Array([r[0],u[0],f[0],0,r[1],u[1],f[1],0,r[2],u[2],f[2],0,-dot(r,e),-dot(u,e),-dot(f,e),1]),r,u,f}};
+const rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+
+/* ---------- shapes: position + normal ---------- */
+function tube(top,bot,n,cap=true){const v=[];for(let i=0;i<n;i++){const a=i/n*TAU,b=(i+1)/n*TAU,p=(t,r,y)=>[Math.cos(t)*r,y,Math.sin(t)*r],m=t=>nrm([Math.cos(t),bot-top,Math.sin(t)]);
+v.push(p(a,bot,0),m(a),p(b,top,1),m(b),p(b,bot,0),m(b),p(a,bot,0),m(a),p(a,top,1),m(a),p(b,top,1),m(b));if(cap)v.push([0,1,0],[0,1,0],p(b,top,1),[0,1,0],p(a,top,1),[0,1,0])}return v.flat()}
+function ball(n,m){const v=[],p=(i,j)=>{const a=i/n*TAU,b=j/m*Math.PI;return[Math.cos(a)*Math.sin(b),Math.cos(b),Math.sin(a)*Math.sin(b)]};for(let i=0;i<n;i++)for(let j=0;j<m;j++)[[i,j],[i+1,j],[i+1,j+1],[i,j],[i+1,j+1],[i,j+1]].forEach(q=>{const x=p(...q);v.push(x,x)});return v.flat()}
+function box(){const v=[];for(let a=0;a<3;a++)for(const s of[-1,1]){const n=[0,0,0];n[a]=s;const b=(a+1)%3,c=(a+2)%3;[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]].forEach(([x,y])=>{const p=[0,0,0];p[a]=s*.5;p[b]=x*.5;p[c]=y*.5;v.push(p,n)})}return v.flat()}
+/* a patang: a bowed diamond with a small paper tail */
+function patang(){const v=[],R=10,C=6,wd=y=>.5*(1-Math.abs(y)/(y>0?.55:.6)),P=(x,y)=>[x,y,-.55*x*x],N=x=>nrm([1.1*x,0,1]);
+const quad=(y0,w0,y1,w1)=>{for(let c=0;c<C;c++){const a=c/C*2-1,b=(c+1)/C*2-1;[[a*w0,y0],[a*w1,y1],[b*w1,y1],[a*w0,y0],[b*w1,y1],[b*w0,y0]].forEach(([x,y])=>v.push(P(x,y),N(x)))}};
+for(let i=0;i<R;i++){const a=.55-.55*i/R,b=.55-.55*(i+1)/R;quad(a,wd(a),b,wd(b))}for(let i=0;i<R;i++){const a=-.6*i/R,b=-.6*(i+1)/R;quad(a,wd(a),b,wd(b))}quad(-.57,.01,-.76,.12);return v.flat()}
+
+/* ---------- drawing ---------- */
+const cv=$("#gl"),gl=cv.getContext("webgl2",{alpha:false,antialias:true,powerPreference:"high-performance"});
+if(!gl){$("#panel").hidden=false;$("#panel").innerHTML="<h2>This page needs WebGL 2</h2><p>Your browser has it switched off. The findings are also in the project's README.</p>";throw Error("no WebGL 2")}
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,"#version 300 es\nprecision highp float;precision highp sampler2DShadow;\n"+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o)+s.slice(0,90));return o};
+const prog=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n)}return{p,u}};
+const VS=`layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec3 at;layout(location=3)in vec3 sc;layout(location=4)in vec3 ro;layout(location=5)in vec4 co;
+uniform mat4 VP;out vec3 w,N,Q;out vec4 C;vec3 rot(vec3 v){float c=cos(ro.z),s=sin(ro.z);v=vec3(v.x*c-v.y*s,v.x*s+v.y*c,v.z);c=cos(ro.y);s=sin(ro.y);v=vec3(v.x,v.y*c-v.z*s,v.y*s+v.z*c);c=cos(ro.x);s=sin(ro.x);return vec3(v.x*c+v.z*s,v.y,-v.x*s+v.z*c);}
+void main(){w=rot(p*sc)+at;N=rot(n/sc);C=co;Q=p;gl_Position=VP*vec4(w,1.);}`;
+const SKY=`uniform vec3 sun,eye;uniform float ev;
+float hs(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
+vec3 sky(vec3 d){float h=max(d.y,0.);vec3 a=mix(vec3(.97,.86,.70),vec3(.17,.60,.84),pow(h,.42)),b=mix(vec3(1.05,.50,.22),mix(vec3(.62,.23,.46),vec3(.10,.09,.31),smoothstep(.12,.62,h)),smoothstep(.0,.24,h));
+float g=max(dot(d,normalize(vec3(-.42,.05,-1.))),0.);return mix(a,b,ev)+vec3(1.,.55,.2)*ev*(pow(g,14.)*.45+smoothstep(.9988,.9993,g)*.9);}
+vec3 fin(vec3 c){c=c*(1.+c*.12)/(1.+c*.55)*1.28;return pow(clamp(c,0.,1.),vec3(.92));}`;
+const pMesh=prog(VS,SKY+`uniform mat4 LP;uniform sampler2DShadow sm;
+float shade(vec3 w,vec3 N){vec4 q=LP*vec4(w+N*.12,1.);vec3 s=q.xyz*.5+.5;if(s.x<0.||s.x>1.||s.y<0.||s.y>1.||s.z>1.)return 1.;float r=0.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)r+=texture(sm,vec3(s.xy+vec2(i,j)*.0005,s.z-.0016));return r/9.;}
+in vec3 w,N,Q;in vec4 C;out vec4 o;void main(){vec3 V=normalize(eye-w),n=normalize(N),b=C.rgb,em=vec3(0.);bool back=dot(n,V)<0.;if(back)n=-n;float k=C.w,L=dot(n,sun);
+if(k>.99&&k<1.95){float t=floor((k-1.)*10.+.5);vec2 q=Q.xy;float e=.012,m=0.;vec3 c2=vec3(1.,.97,.88);
+if(t<.5)m=smoothstep(-e,e,q.x);else if(t<1.5)m=1.-smoothstep(.17-e,.17+e,length(q-vec2(0.,.06)));else if(t<2.5)m=smoothstep(.08-e,.08+e,q.y)*(1.-smoothstep(.24-e,.24+e,q.y));else if(t<3.5)m=1.-smoothstep(.22-e,.22+e,abs(q.x)*1.1+abs(q.y));else{b=vec3(.60,.58,.63);m=smoothstep(.02,.0,abs(q.y+.1+.08*sin(q.x*40.)));c2=vec3(.33,.31,.36);}
+b=mix(b,c2,m);float st=min(abs(q.x),abs(q.y-(.2-1.15*q.x*q.x)));b=mix(vec3(.28,.17,.10),b,smoothstep(.006,.014,st));}
+else if(k>2.5&&k<3.5){if(n.y>.6)b=mix(vec3(.80,.62,.50),vec3(.66,.48,.38),ns(w.xz*1.3));else{float u=abs(n.z)>.5?w.x:w.z;vec2 id=vec2(floor(u/1.7),floor(w.y/2.3)),q=vec2(fract(u/1.7)-.5,fract(w.y/2.3))*vec2(1.7,2.3);
+float d=q.y<1.35?max(abs(q.x)-.3,.55-q.y):length(q-vec2(0.,1.35))-.3,f=fwidth(u)+fwidth(w.y),z=1.-smoothstep(.25,.9,f);vec3 h=mix(vec3(.22,.10,.12),b,1.-smoothstep(-f,f,-d));float ring=(1.-smoothstep(.03,.03+f,abs(d-.09)));h=mix(h,vec3(1.,.95,.88),ring*.9);h=mix(h,vec3(1.,.93,.85),(1.-smoothstep(.05,.05+f,abs(q.y-.12)))*.75);
+b=mix(b*.88+.04,h,z);float on=step(.45,hs(id+floor(C.r*90.)))*smoothstep(.35,.8,ev);em=vec3(1.3,.72,.25)*on*mix(.16,1.-smoothstep(-f,f,d),z);}}
+else if(k>3.5&&k<4.5)b=mix(vec3(.45,.33,.27),vec3(.62,.48,.38),ns(w.xz*.4));
+else if(k>4.5&&k<5.5){float g=fract(w.x*.62)*fract(w.z*.62);b=mix(vec3(.86,.62,.49),vec3(.93,.74,.60),ns(w.xz*2.2));b*=smoothstep(0.,.03,min(fract(w.x*.62),fract(w.z*.62)))*.14+.86;}
+float s=shade(w,n);vec3 lit=mix(vec3(1.50,1.28,.98),vec3(.62,.30,.30),ev),am=mix(mix(vec3(.42,.32,.26),vec3(.46,.62,.76),n.y*.5+.5),mix(vec3(.24,.15,.22),vec3(.30,.24,.46),n.y*.5+.5),ev);
+vec3 c=b*am+b*lit*max(L,0.)*s;if(k>.99&&k<1.95)c+=b*(lit*max(-L,0.)*.8+.22);c+=em;if(k>5.5)c=b*1.7;
+float f=1.-exp(-pow(length(eye-w)/150.,2.2));c=mix(c,sky(normalize((w-eye)*vec3(1.,.3,1.))),f*.92);o=vec4(fin(c),1.);}`);
+const pDepth=prog(VS,`in vec3 w,N,Q;in vec4 C;void main(){}`);
+const pSky=prog(`out vec2 q;void main(){q=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(q,1.,1.);}`,SKY+`uniform vec3 R,U,F;uniform vec4 a;in vec2 q;out vec4 o;void main(){vec3 d=normalize(R*(q.x+a.z)*a.x+U*(q.y-a.w)*a.y-F);vec3 c=sky(d);
+if(d.y>0.){vec2 p=d.xz/(d.y+.2)*vec2(.7,1.5);float m=ns(p*1.1)*.5+ns(p*2.6+3.)*.3+ns(p*6.)*.2;c=mix(c,mix(vec3(1.,.98,.94),vec3(1.05,.48,.38),ev),smoothstep(.52,.86,m)*.62*smoothstep(.03,.2,d.y));c+=vec3(1.)*step(.9975,hs(floor(d.xy/abs(d.z)*170.)))*smoothstep(.75,1.,ev)*smoothstep(.2,.5,d.y)*.7;}
+float x=atan(d.x,-d.z),hill=.052+.05*ns(vec2(x*3.1+2.,1.))+.012*ns(vec2(x*17.,4.)),wall=hill+.006+.004*step(.5,fract(x*110.));if(d.y<wall&&abs(x+.35)<.34)c=mix(mix(vec3(.78,.55,.42),vec3(.40,.20,.30),ev),c,.25);if(d.y<hill)c=mix(mix(vec3(.55,.47,.42),vec3(.30,.16,.28),ev),c,.30);o=vec4(fin(c),1.);}`);
+const pDrop=prog(`layout(location=0)in vec4 p;layout(location=1)in vec4 c;uniform mat4 VP;uniform float px;out vec4 C;void main(){gl_Position=VP*vec4(p.xyz,1.);gl_PointSize=clamp(px*p.w/gl_Position.w,1.5,90.);C=c;}`,`in vec4 C;out vec4 o;void main(){float r=length(gl_PointCoord-.5)*2.;o=vec4(C.rgb,C.a*pow(max(1.-r,0.),1.6));}`);
+
+const FL=13;
+function shape(a){const v=gl.createVertexArray(),b=gl.createBuffer(),ib=gl.createBuffer();gl.bindVertexArray(v);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);for(const i of[0,1]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,i*12)}
+gl.bindBuffer(gl.ARRAY_BUFFER,ib);[[2,3,0],[3,3,12],[4,3,24],[5,4,36]].forEach(([i,n,o])=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,52,o);gl.vertexAttribDivisor(i,1)});return{v,ib,n:a.length/6,k:0,cap:0}}
+const SH={box:box(),tube:tube(1,1,12),cone:tube(.55,1,12),ball:ball(14,10),kite:patang()};
+const make=()=>Object.fromEntries(Object.entries(SH).map(([k,a])=>[k,shape(a)])),FIX=make(),LIVE=make();
+let LIST=null;const start=()=>{LIST=Object.fromEntries(Object.keys(SH).map(k=>[k,[]]))};
+const put=(k,x,y,z,a,b,c,yaw,pit,rol,col,kind=0)=>{LIST[k].push(x,y,z,a,b,c,yaw,pit,rol,col[0],col[1],col[2],kind)};
+const send=(q,a)=>{const f=new Float32Array(a);gl.bindBuffer(gl.ARRAY_BUFFER,q.ib);if(f.length>q.cap){gl.bufferData(gl.ARRAY_BUFFER,f,gl.DYNAMIC_DRAW);q.cap=f.length}else if(f.length)gl.bufferSubData(gl.ARRAY_BUFFER,0,f);q.k=f.length/FL};
+const hex=h=>[1,3,5].map(i=>Math.pow(parseInt(h.slice(i,i+2),16)/255,1.6)),mc=(a,b,t)=>a.map((x,i)=>mix(x,b[i],t));
+const rod=(a,b,w,c,kind=0)=>{const d=sub(b,a),l=Math.hypot(...d);if(l>.001)put("box",(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,w,w,l,Math.atan2(d[0],d[2]),-Math.asin(clamp(d[1]/l,-1,1)),0,c,kind)};
+const rope=(a,b,sag,n,w,c)=>{let p=a;for(let i=1;i<=n;i++){const t=i/n,q=[mix(a[0],b[0],t),mix(a[1],b[1],t)-sag*4*t*(1-t),mix(a[2],b[2],t)];rod(p,q,w,c);p=q}};
+
+/* ---------- the city ---------- */
+const WALLS=["#e58f74","#dd7f63","#eba184","#e9ad80","#f2c6a2","#d8735b"].map(hex),WHITE=hex("#fff1e2"),PINKW=hex("#e8967b"),DARK=hex("#2c2433");
+const CLOTH=["#1976d2","#f9a825","#2e7d32","#8e24aa","#d81b60","#00838f"].map(hex),SKIN=["#8d5a3b","#a86f4a","#6f4530"].map(hex),INKS=["#e91e63","#ff9800","#43a047","#1e88e5","#fdd835","#8e24aa","#e53935","#00acc1"].map(hex);
+function chhatri(x,y,z,s,c){put("box",x,y+.1*s,z,2.3*s,.2*s,2.3*s,0,0,0,c);for(const i of[-1,1])for(const j of[-1,1])put("tube",x+i*.85*s,y+.2*s,z+j*.85*s,.1*s,1.5*s,.1*s,0,0,0,WHITE);put("box",x,y+1.78*s,z,2.5*s,.18*s,2.5*s,0,0,0,WHITE);put("ball",x,y+1.85*s,z,1.08*s,1.05*s,1.08*s,0,0,0,c);put("cone",x,y+2.8*s,z,.1*s,.5*s,.1*s,0,0,0,hex("#e2b13c"))}
+function person(x,y,z,s,i,yaw,up=0){const c=CLOTH[i%6],k=SKIN[i%3];put("cone",x,y,z,.32*s,1.02*s,.25*s,yaw,0,0,c);put("ball",x,y+1.0*s,z,.23*s,.17*s,.19*s,yaw,0,0,c);put("ball",x,y+1.32*s,z,.155*s,.19*s,.16*s,yaw,0,0,k);put("ball",x-Math.sin(yaw)*-.03*s,y+1.38*s,z+Math.cos(yaw)*.03*s,.17*s,.165*s,.165*s,yaw,0,0,DARK);
+if(up)for(const e of[-1,1]){const a=[x+e*.24*s,y+1.02*s,z],b=[x+e*.3*s,y+(1.0+up*.22)*s,z-.3*s],h=[x+e*.1*s,y+(1.1+up*.4)*s,z-.52*s];rod(a,b,.12*s,c);rod(b,h,.09*s,k)}}
+(function city(){start();const w=WHITE;
+put("box",0,-16.3,-90,420,.5,300,0,0,0,WHITE,4);
+for(let i=-13;i<=13;i++)for(let j=0;j<16;j++){const n=i*31+j*7,x=i*9.3+(rnd(n)-.5)*2.4,z=-15-j*9.2-(rnd(n+1)-.5)*2;if(j>3&&j<8&&Math.abs(x)<24)continue;
+const a=6.2+rnd(n+2)*2.4,d=6+rnd(n+3)*2.6,top=-7.4+rnd(n+4)*4.4+Math.min(j,9)*.2,h=top+16,c=WALLS[Math.floor(rnd(n+5)*6)];
+put("box",x,top-h/2,z,a,h,d,0,0,0,c,3);const pale=mc(c,w,.35);put("box",x,top+.3,z+d/2-.1,a,.62,.2,0,0,0,pale);put("box",x,top+.3,z-d/2+.1,a,.62,.2,0,0,0,pale);for(const s of[-1,1])put("box",x+s*(a/2-.1),top+.3,z,.2,.62,d,0,0,0,pale);put("box",x,top-.12,z+d/2+.05,a+.25,.16,.3,0,0,0,w);
+const k=rnd(n+6);if(k<.2)chhatri(x,top,z,1.05,c);else if(k<.45){put("box",x-a*.2,top+1.1,z-d*.15,2.4,2.2,2.6,0,0,0,c,3);put("box",x-a*.2,top+2.25,z-d*.15,2.7,.14,2.9,0,0,0,w)}else if(k<.6)put("tube",x+a*.22,top,z,.6,1.3,.6,0,0,0,DARK);
+if(j<7)for(let q=0;q<Math.floor(rnd(n+8)*4);q++)person(x+(rnd(n+q*3+9)-.5)*a*.7,top,z+(rnd(n+q*5+4)-.5)*d*.6,1,n+q+999,rnd(q+n)*6,1)}
+/* the Palace of Winds */
+const Z=-62,base=-14,TH=4.7;[36,36,27,17,8.4].forEach((wd,r)=>{const y=base+r*TH,dz=r*1.1;put("box",0,y+TH/2,Z-dz-3,wd,TH,6,0,0,0,PINKW,3);put("box",0,y+TH+.05,Z-dz+.1,wd+.6,.28,.7,0,0,0,w);const m=Math.floor(wd/2.55);for(let i=0;i<m;i++){const x=(i-(m-1)/2)*2.55;put("tube",x,y+.3,Z-dz+.2,.92,TH-1.2,.92,0,0,0,PINKW,3);put("ball",x,y+TH-.95,Z-dz+.2,1.0,.8,1.0,0,0,0,mc(PINKW,w,.22));put("cone",x,y+TH-.2,Z-dz+.2,.09,.5,.09,0,0,0,hex("#e2b13c"));for(const e of[-.46,.46])put("box",x+e*2,y+TH/2-.3,Z-dz+.75,.1,TH-1.4,.1,0,0,0,w)}});
+for(const x of[-1.6,1.6])chhatri(x,base+5*TH,Z-7,.8,PINKW);
+/* our roof */
+put("box",0,-.25,5.2,30,.5,15,0,0,0,WHITE,5);put("box",0,-8.4,5.2,29.4,16,14.4,0,0,0,WALLS[0],3);
+for(let i=0;i<20;i++){const x=-14.2+i*1.495;put("box",x,.42,-2.15,1.5,.85,.32,0,0,0,WALLS[0]);put("box",x,.95,-2.15,.92,.36,.3,0,0,0,WALLS[0]);put("ball",x,1.12,-2.15,.46,.42,.16,0,0,0,WALLS[0]);put("ball",x,.52,-1.98,.23,.26,.03,0,0,0,w)}put("box",0,.83,-2.1,30,.09,.42,0,0,0,w);
+for(const s of[-1,1])chhatri(s*12.6,.0,-.6,1.25,WALLS[2]);
+/* kites and spools waiting by the wall */
+[[-7.6,0,"#43a047"],[-7.1,1,"#fdd835"],[7.3,2,"#1e88e5"],[7.9,3,"#e53935"],[8.4,0,"#8e24aa"]].forEach(([x,p,c],i)=>put("kite",x,.68,-1.62+i%2*.12,1.15,1.15,1.15,.1*(i-2),-.24,.1*(i%3-1),hex(c),1+p/10));
+[[-5.6,"#e91e63"],[5.4,"#ff9800"]].forEach(([x,c])=>{put("tube",x-.25,.24,-.9,.16,.5,.16,0,0,-Math.PI/2,hex(c));for(const e of[-.3,.25])put("tube",x+e,.24,-.9,.25,.05,.25,0,0,-Math.PI/2,hex("#b98a58"))});
+put("tube",0,0,-.9,.62,.45,.62,0,0,0,hex("#a9672f"));put("tube",0,.45,-.9,.6,.05,.6,0,0,0,hex("#d9b25f"));for(let i=0;i<13;i++){const a=i*2.4,r=i?.13*Math.sqrt(i):0;put("ball",Math.cos(a)*r,.57+(i<4?.12:0),-.9+Math.sin(a)*r,.11,.11,.11,0,0,0,hex("#c98a3a"))}
+for(const k in FIX)send(FIX[k],LIST[k])})();
+
+/* ---------- kites ---------- */
+const FAR=Array.from({length:46},(_,i)=>({x:(rnd(i*3+1)-.5)*120,y:7+rnd(i*5+2)*24,z:-34-rnd(i*7+3)*70,s:1.5+rnd(i)*1.1,c:INKS[i%8],p:1+(i%4)/10,h:rnd(i*11)*9}));
+const A=hex("#e91e63"),B=hex("#ff9d00");let KS=[],TELL=[];
+const kite=(o)=>{put("kite",o.x,o.y,o.z,o.s,o.s,o.s,o.yaw||0,o.pit??-.2,o.rol||0,o.c,o.p)};
+let F=null,TW=null;
+function want(){const m=S.mode,t=S.t,L=[];TELL=[];
+if(m==="fight"){const up=phone()?1.2:0,g=phone()?2.3:5.6,z=-14;for(const s of[-1,1]){const i=s<0?0:1;let x=s*g,y=8.6+up,roll=-s*.12;if(F){const f=Math.min(F.t/1.5,1),e=f*f*(3-2*f);x=mix(x,-s*.7*Math.cos(F.t*4),e);y+=Math.sin(F.t*5+i*2)*1.1*e;roll+=Math.sin(F.t*6+i)*.5*e;if(F.t>=1.5){const won=F.best==="ab"[i];if(F.best==="tie"){x=s*g;y=8.6+up;roll=-s*.12}else if(won){x=s*g*.6;y=10+up;roll=0}else{L.push({cut:true,s:2.5,c:i?B:A,p:i?1.1:1.2,a:null});continue}}}
+L.push({x,y,z,rol:roll,s:2.5,c:i?B:A,p:i?1.1:1.2,a:[s*3.1,1.75,-1.15],q:.05})}}
+if(m==="twins"){for(let i=0;i<100;i++){const c=i%10,r=Math.floor(i/10),x=(c-4.5)*(phone()?1.75:2.55),y=5+r*1.5;for(const e of[-1,1]){const lost=TW&&TW.open>i/100&&Math.abs(TW.z[i])>S.limit&&(TW.z[i]>0?1:-1)===e;L.push(lost?{cut:true,s:.95,c:INKS[(c+r*3)%8],p:1+(i%4)/10,a:null}:{x:x+e*.52,y,z:-17,s:.95,c:INKS[(c+r*3)%8],p:1+(i%4)/10,rol:0})}}}
+if(m==="words"){const n=D.habits.length,sp=phone()?.98:2.0;D.habits.forEach((h,i)=>{const x=(i-(n-1)/2)*sp,y=11+h.change*.32;L.push({x,y,z:-15,s:i===S.word?1.9:phone()?1.1:1.45,c:!h.sure?hex("#a8a2b5"):h.change>0?hex("#00a08e"):hex("#e91e63"),p:1+(i%4)/10,rol:0,a:[x*.75,1.2,-2.1]});TELL.push({k:i,t:(phone()&&i!==S.word)?"":SHORT[h.name]||h.name,b:sg(h.change),me:i===S.word,low:i%2})})}
+if(m==="plan"){const e=expect(S.n*S.m,S.m,S.rate/100,D.spread,S.noise),k=9/Math.max(e.promised,30),g=phone()?1.8:4;[[-g,e.promised,"Will look like",hex("#a8a2b5")],[g,e.delivered,"Expect about",hex("#00a08e")]].forEach(([x,v,l,c],i)=>{L.push({x,y:6+v*k,z:-15,s:2.1,c,p:1.2+i/10,rol:0,a:[x*.6,1.7,-1.4]});TELL.push({k:i,t:l,b:sg(v)})});for(let i=2;i<S.m;i++)L.push({x:(i-3.5)*2.2,y:5.6+rnd(i)*.7,z:-17,s:1.2,c:INKS[i],p:1+(i%4)/10,rol:0,a:[(i-3.5),1.2,-2]})}
+if(m==="write")for(const s of[-1,1]){const i=s<0?0:1,bad=S.bad[i];L.push({x:s*(phone()?2:4.4),y:bad?4.8:9.4,z:-14,s:2.4,c:i?B:A,p:bad?1.4:i?1.1:1.2,rol:bad?s*.9:-s*.1,a:[s*3.1,1.75,-1.15],q:bad?.12:.04});TELL.push({k:i,t:bad?"Needs a rewrite":"Ready to fly",b:"AB"[i]})}
+return L}
+const SHORT={"Says he or she":"he / she","Has a number":"a number","More than 15 words":"16+ words","Hides the answer (this, why, how)":"this, why","Says you":"you","Two sentences":"2 sentences","Has a quote":"a quote","Happy words":"happy","A word in CAPITALS":"CAPITALS","Ends with a question":"a question","Exclamation mark":"!"};
+function fly(dt){const L=want(),t=S.t;KS.length=Math.min(KS.length,L.length);L.forEach((o,i)=>{let k=KS[i];if(!k)k=KS[i]={x:(o.x||0)*1.5,y:(o.y||8)+7+rnd(i)*4,z:(o.z||-14)-9,rol:0,vy:0};
+if(o.cut){k.vy=(k.vy||0)-3.2*dt;k.vy=Math.max(k.vy,-3.4);k.vx=(k.vx||0)+(1.6-(k.vx||0))*dt;k.y+=k.vy*dt*(calm?4:1);k.x+=k.vx*dt+Math.sin(t*3+i)*dt*1.4;k.z-=dt*2.2;k.rol+=dt*(1.6+Math.sin(t*2.3+i));k.off=true;if(k.y<-15)k.y=-15}
+else{const e=calm?1:1-Math.exp(-dt*(F&&F.t<1.5?7:3));if(k.off){k.off=false;k.vy=k.vx=0;k.rol%=TAU}k.x+=(o.x-k.x)*e;k.y+=(o.y-k.y)*e;k.z+=(o.z-k.z)*e;k.rol+=(o.rol-k.rol)*e}
+const w=calm?0:1,j=o.q||.03;const q={x:k.x+Math.sin(t*1.3+i*2.1)*j*4*w*(o.cut?0:1),y:k.y+Math.sin(t*1.9+i*1.3)*j*3*w*(o.cut?0:1),z:k.z,s:o.s,c:o.c,p:o.p,rol:k.rol+Math.sin(t*1.7+i)*.07*w,yaw:Math.sin(t*1.1+i)*.14*w,pit:o.cut?-.2+Math.sin(t*2+i)*.8:-.22};k.at=q;if(k.y>-14.9)kite(q);
+if(o.a)rope(o.a,[q.x,q.y+.1*o.s,q.z+.05],1.1,14,.026,[1,1,.97]);else if(o.cut&&o.s>2)rope([q.x+.9,q.y-3.2,q.z],[q.x,q.y,q.z],-.3,6,.026,[1,1,.97])});
+FAR.forEach((f,i)=>{const w=calm?0:1,x=f.x+Math.sin(t*.35+f.h)*3*w,y=f.y+Math.sin(t*.6+f.h*2)*1.2*w;kite({x,y,z:f.z,s:f.s,c:f.c,p:f.p,rol:Math.sin(t*.8+f.h)*.25*w,yaw:Math.sin(t*.5+f.h)*.3*w});rod([x+(rnd(i)-.5)*9,-4,f.z+9],[x,y,f.z],.02,[.95,.95,.92])});
+if(S.mode==="words"||S.mode==="plan"){const y=S.mode==="words"?11:6,hw=S.mode==="words"?(phone()?5.6:10.6):(phone()?4:8),z=-15.3;rod([-hw,y,z],[hw,y,z],.05,WHITE);for(let i=0;i<=22;i++){const x=mix(-hw,hw,i/22);put("kite",x,y-.2,z,.34,.4,.34,0,0,0,INKS[i%8],1)}}}
+
+const dv=gl.createVertexArray(),db=gl.createBuffer(),DR=new Float32Array(700*8);gl.bindVertexArray(dv);gl.bindBuffer(gl.ARRAY_BUFFER,db);gl.bufferData(gl.ARRAY_BUFFER,DR,gl.DYNAMIC_DRAW);for(const i of[0,1]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,32,i*16)}
+const SM=2048,smT=gl.createTexture(),smF=gl.createFramebuffer();gl.bindTexture(gl.TEXTURE_2D,smT);gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,SM,SM);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+gl.bindFramebuffer(gl.FRAMEBUFFER,smF);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,smT,0);gl.drawBuffers([gl.NONE]);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+let VPm=null,EYE=[0,0,0],ratio=1;
+function draw(dt){const t=S.t,r=Math.min(devicePixelRatio||1,1.5)*ratio,w=Math.max(2,Math.round(innerWidth*r)),h=Math.max(2,Math.round(innerHeight*r));if(w!==W||h!==H){W=cv.width=w;H=cv.height=h}
+const pan=$("#panel"),pH=pan.hidden?0:phone()?.5:0,rH=$("#ring").hidden?0:$("#ring").offsetHeight/innerHeight*.8,tx=pan.hidden||phone()?0:-(pan.offsetWidth+18)/innerWidth,ty0=Math.max(pH,rH);sx+=(tx-sx)*(calm?1:.1);sy+=(ty0-sy)*(calm?1:.1);
+const asp=W/H,ty=Math.tan(.42)*(asp<1?1.35:1),near=.3,far=600,P=new Float32Array([1/(ty*asp),0,0,0,0,1/ty,0,0,sx,-sy,-(far+near)/(far-near),-1,0,0,-2*far*near/(far-near),0]);
+const cp=Math.cos(CAM.pitch);EYE=[CAM.t[0]+Math.sin(CAM.yaw)*cp*CAM.d,Math.max(1.7,CAM.t[1]+Math.sin(CAM.pitch)*CAM.d),CAM.t[2]+Math.cos(CAM.yaw)*cp*CAM.d];const V=look(EYE,CAM.t);VPm=mul(P,V.m);
+const sun=nrm([mix(.5,.75,S.eve),mix(.75,.3,S.eve),.62]),Lv=look([sun[0]*90,sun[1]*90,sun[2]*90-34],[0,0,-34]),q=58,LPm=mul(new Float32Array([1/q,0,0,0,0,1/q,0,0,0,0,-1/110,0,0,0,-1+.1,1]),Lv.m);
+start();fly(dt);const arm=S.mode==="fight"||S.mode==="write"||S.mode==="plan";person(-3.2,0,-.62,1.12,0,0,arm?1:.4);person(3.2,0,-.62,1.12,4,0,arm?1:.4);
+for(const k in LIVE)send(LIVE[k],LIST[k]);
+const all=()=>{for(const g of[FIX,LIVE])for(const k in g){const q=g[k];if(q.k){gl.bindVertexArray(q.v);gl.drawArraysInstanced(gl.TRIANGLES,0,q.n,q.k)}}};
+gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.BLEND);gl.depthMask(true);gl.bindFramebuffer(gl.FRAMEBUFFER,smF);gl.viewport(0,0,SM,SM);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(pDepth.p);gl.uniformMatrix4fv(pDepth.u.VP,false,LPm);all();
+gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.clear(gl.DEPTH_BUFFER_BIT|gl.COLOR_BUFFER_BIT);
+gl.depthMask(false);gl.useProgram(pSky.p);gl.bindVertexArray(dv);gl.uniform1f(pSky.u.ev,S.eve);gl.uniform3fv(pSky.u.R,V.r);gl.uniform3fv(pSky.u.U,V.u);gl.uniform3fv(pSky.u.F,V.f);gl.uniform4f(pSky.u.a,ty*asp,ty,sx,sy);gl.drawArrays(gl.TRIANGLES,0,3);gl.depthMask(true);
+gl.useProgram(pMesh.p);const m=pMesh.u;gl.uniformMatrix4fv(m.VP,false,VPm);gl.uniformMatrix4fv(m.LP,false,LPm);gl.uniform3fv(m.sun,sun);gl.uniform3fv(m.eye,EYE);gl.uniform1f(m.ev,S.eve);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,smT);gl.uniform1i(m.sm,0);all();
+let n=0;const spark=(x,y,z,s,c)=>{if(n<700){DR.set([x,y,z,s,...c],n*8);n++}};
+if(F&&F.best!=="tie"&&F.t>1.5&&F.t<2.3)for(let i=0;i<40;i++){const f=(F.t-1.5)/.8,a=i*2.4,r=f*(1+rnd(i)*3);spark(Math.cos(a)*r,8.4+Math.sin(a)*r-f*f*2,-13.6,.5*(1-f)+.1,[1,.85,.3,1-f])}
+if(S.lamps>0)for(let i=0;i<130;i++){const y=((rnd(i*3)*34+t*(.5+rnd(i)*.4))%34)-6,x=(rnd(i*7)-.5)*90+Math.sin(t*.3+i)*1.4,z=-20-rnd(i*5)*60,a=S.lamps*clamp((y+6)/4,0,1);spark(x,y,z,2.6,[1,.55,.15,.4*a]);spark(x,y,z,.95,[1,.9,.55,a])}
+gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gl.depthMask(false);gl.useProgram(pDrop.p);gl.uniformMatrix4fv(pDrop.u.VP,false,VPm);gl.uniform1f(pDrop.u.px,H/ty/2);gl.bindVertexArray(dv);gl.bindBuffer(gl.ARRAY_BUFFER,db);gl.bufferSubData(gl.ARRAY_BUFFER,0,DR,0,n*8);if(n)gl.drawArrays(gl.POINTS,0,n);gl.depthMask(true);gl.disable(gl.BLEND)}
+const place=(x,y,z)=>{const m=VPm,w=m[3]*x+m[7]*y+m[11]*z+m[15];return w<.3?null:[(m[0]*x+m[4]*y+m[8]*z+m[12])/w*.5*innerWidth+innerWidth/2,innerHeight/2-(m[1]*x+m[5]*y+m[9]*z+m[13])/w*.5*innerHeight,w]};
+const TAGS=[];function labels(){while(TAGS.length<TELL.length){const e=document.createElement("div");e.className="tag";$("#tags").append(e);TAGS.push(e)}
+TAGS.forEach((e,i)=>{const l=TELL[i],k=l&&KS[l.k],p=k&&k.at&&place(k.at.x,k.at.y+k.at.s*(l.low?-.82:.62),k.at.z);if(!p){e.hidden=true;return}e.hidden=false;const h=l.t+"|"+l.b;if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=esc(l.t)+"<b>"+esc(l.b)+"</b>"}e.className=l.me?"tag me":"tag";e.style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,${l.low?0:-100}%)`})}
+
+/* ---------- pages ---------- */
+const P=h=>{$("#ring").hidden=true;$("#panel").hidden=false;$("#panel").innerHTML=h;$("#panel").scrollTop=0},G=h=>{$("#panel").hidden=true;$("#ring").hidden=false;$("#ring").innerHTML=h},on=(s,f)=>$(s).onclick=f;
+const VIEW={fight:{t:[0,7.6,-14],yaw:0,pitch:-.17,d:24},twins:{t:[0,10.5,-17],yaw:0,pitch:-.21,d:31},words:{t:[0,10,-15],yaw:0,pitch:-.2,d:28},plan:{t:[0,8.6,-15],yaw:0,pitch:-.17,d:27},write:{t:[0,7.4,-14],yaw:0,pitch:-.16,d:26}};
+const goTo=o=>{const g={...o,t:[...o.t],d:o.d*(phone()?1.12:1)};if(calm){Object.assign(CAM,g);CAM.to=null}else CAM.to=g};
+function mode(m){S.mode=m;F=null;S.word=-1;TW=null;S.lamps=0;KS=[];document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.m===m));goTo(VIEW[m]);S.eveTo=0;({fight:intro,twins,words,plan,write})[m]()}
+const TS=D.twins,GU=D.guessing,WI=D.winners,C0=D.counts;
+
+function intro(){S.round=-1;P(`<h1>Which headline got more clicks?</h1><p>Each kite carries a real headline. Both were shown for the same story, with the same picture, to thousands of readers. The one with fewer clicks gets its string cut.</p><p>Some fights are too close to call. Spotting those counts too.</p><div class="row"><button class="go" id="a">Start the fight</button></div><p class="soft" style="margin:14px 0 0">${D.fights.length} fights, drawn at random from ${n0(C0.kept)} headline tests run by Upworthy, a US website, between 2013 and 2015.</p>`);on("#a",()=>{S.score=0;S.robot=0;ask(0)})}
+function ask(i){S.round=i;F=null;S.told=null;S.eveTo=i/(D.fights.length-1)*.9;const f=D.fights[i];G(`<div id="ask">Fight ${i+1} of ${D.fights.length}: which one got more clicks?</div><div class="two"><button class="card a" id="ka"><span>${esc(f.a)}</span></button><button class="mid" id="kt">Too close to call</button><button class="card b" id="kb"><span>${esc(f.b)}</span></button></div>`);on("#ka",()=>pick("a"));on("#kb",()=>pick("b"));on("#kt",()=>pick("tie"))}
+function pick(p){if(F)return;const f=D.fights[S.round];S.told=p;F={t:calm?1.5:0,best:f.best,done:false};document.querySelectorAll("#ring button").forEach(b=>b.disabled=true);$("#ask").textContent=p==="tie"?"You say it's too close to call":"You picked the "+(p==="a"?"pink":"orange")+" kite"}
+function cut(){if(F.best!=="tie"){const c=$("#cry");c.classList.remove("on");void c.offsetWidth;c.classList.add("on")}}
+function reveal(){const f=D.fights[S.round],ok=S.told===f.best,ra=100*f.ka/f.va,rb=100*f.kb/f.vb,last=S.round===D.fights.length-1;S.score+=ok;S.robot+=f.guess===f.best;const col=x=>x==="a"?"pink":"orange";
+const card=(k,t,r,v)=>`<div class="card ${k}${f.best!=="tie"&&f.best!==k?" lost":""}"><span>${esc(t)}</span><span><strong>${r.toFixed(2)}%</strong> clicked <small>of ${n0(v)} views</small></span></div>`;
+G(`<div id="say"><p><b>${ok?"Right.":"Not this time."}</b> ${f.best==="tie"?"The gap is small enough to be luck, so nobody wins.":`The ${col(f.best)} kite was clicked ${n0(100*(Math.max(ra,rb)/Math.min(ra,rb)-1))}% more often.`} The word guesser picked ${col(f.guess)}. You have ${S.score} of ${S.round+1}.</p><button class="go" id="n">${last?"See your score":"Next fight"}</button></div><div class="two">${card("a",f.a,ra,f.va)}<span></span>${card("b",f.b,rb,f.vb)}</div>`);on("#n",()=>last?finish():ask(S.round+1));$("#n").focus({preventScroll:true})}
+function finish(){F=null;S.lamps=.01;S.eveTo=1;const n=D.fights.length;P(`<h1>You got ${S.score} of ${n}</h1><p>The word guesser got <b>${S.robot}</b>. It learned from earlier tests and has never seen these. It cannot say "too close", so it loses every tie.</p><p>On ${n0(GU.pairs)} later pairs with a clear winner, it picked right <b>${n0(GU.right)}%</b> of the time. A coin gets 50%. So wording can be judged a little in advance, but not well enough to skip the test.</p><p>Clear wins are rare as well. For only <b>${n1(WI.sure)}%</b> of stories did the best headline clearly beat the second best.</p><div class="row"><button class="go" id="a">See how false winners happen</button><button id="b">Fight again</button></div>`);on("#a",()=>mode("twins"));on("#b",()=>{S.score=S.robot=0;S.lamps=0;ask(0)})}
+
+function twins(){let runs=0,sum=0,seed=1;const share=()=>100*TS.z.filter(z=>Math.abs(z)>S.limit).length/TS.z.length;
+P(`<h2>Identical headlines should tie</h2><p>Upworthy sometimes showed the same headline and picture as two separate versions. Readers could not tell them apart, so neither should win.</p><p>Here are 100 of those ${n0(TS.pairs)} pairs. Fly them and see how many get a "winner" anyway.</p><div class="row"><button class="go" id="a">Fly 100 pairs</button></div><div class="pair"><div><b class="big bad" id="c">–</b>of 100 had a false winner</div><div><b class="big">5</b>is what the textbook rule allows</div></div><label class="s"><span>Call a winner when the gap is over</span><b id="v"></b><input id="l" type="range" min="1.5" max="4" step="0.02" value="${S.limit}"></label><p id="w" class="soft"></p><h3>What to do about it</h3><p>Before trusting your own tests, send the <b>same</b> message to two groups. If they often disagree, your numbers are noisier than the textbook says. In this archive the noise was ${TS.noise} times the textbook size, so a fair test needs ${(TS.noise**2).toFixed(1)} times as many people.</p>`);
+const u=()=>{S.limit=+$("#l").value;$("#v").textContent=S.limit.toFixed(2);$("#w").innerHTML=`${S.limit<2?"This is the usual rule. ":""}Over all ${n0(TS.pairs)} pairs, this rule gives a false winner <b>${n1(share())}%</b> of the time.`;if(TW)count()};const count=()=>{$("#c").textContent=TW.z.filter(z=>Math.abs(z)>S.limit).length};
+$("#l").oninput=u;u();on("#a",()=>{const z=[];for(let i=0;i<100;i++)z.push(TS.z[Math.floor(rnd(seed*977+i*3.7)*TS.z.length)]);seed++;KS=[];TW={z,open:calm?1:-.35};count()})}
+
+function words(){P(`<h2>What words do to clicks</h2><p>Each kite is a habit of writing. Its height is how many more or fewer clicks those headlines got than others for the same story. The string of flags marks "no difference".</p><div class="list">${D.habits.map((h,i)=>`<button data-i="${i}" aria-pressed="false"><span>${esc(h.name)}</span><b class="${h.sure?h.change>0?"good":"bad":"soft"}">${h.sure?sg(h.change):"unclear"}</b></button>`).join("")}</div><div id="d" style="margin-top:14px"><p class="soft">Choose a habit to see how sure the number is.</p></div>`);
+document.querySelectorAll(".list button").forEach(b=>b.onclick=()=>{S.word=+b.dataset.i;const h=D.habits[S.word];document.querySelectorAll(".list button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#d").innerHTML=`<h3 style="margin-top:0">${esc(h.name)}</h3><p>${sg(h.change)} clicks, likely between ${sg(h.low)} and ${sg(h.high)}, from ${n0(h.tests)} tests. Early tests said ${sg(h.early)}, late tests ${sg(h.late)}.</p><p class="soft">${h.sure?"The direction held in both halves. ":"The range includes zero, so this is not a finding. "}These headlines may differ in other ways too, and the readers were American. Treat it as an idea to test with your own students.</p>`;$("#d").scrollIntoView({block:"nearest",behavior:calm?"auto":"smooth"})})}
+
+function plan(){S.n=peopleEach(S.rate/100,S.lift/100,S.noise);P(`<h2>How many people does a test need?</h2><label class="s"><span>People who tap today, out of 100</span><b id="v1"></b><input id="r1" type="range" min="1" max="30" step="0.5" value="${S.rate}"></label><label class="s"><span>Smallest gain worth noticing</span><b id="v2"></b><input id="r2" type="range" min="5" max="100" step="5" value="${S.lift}"></label><label class="s"><span>Messages to compare</span><b id="v3"></b><input id="r3" type="range" min="2" max="6" step="1" value="${S.m}"></label><label class="s"><span>People you can reach in a day</span><b id="v4"></b><input id="r4" type="range" min="200" max="20000" step="200" value="${S.daily}"></label><label class="s"><span>Noise, where 1 is the textbook</span><b id="v5"></b><input id="r5" type="range" min="1" max="1.6" step="0.005" value="${S.noise}"></label><div class="pair"><div><b class="big" id="o1"></b>people for each message</div><div><b class="big" id="o2"></b><span id="o3"></span></div></div><p id="o4"></p><p class="soft">The winner is chosen partly for being lucky, so it looks better than it is. In the archive, winners looked ${n0(WI.promised)}% better than the average headline, but were probably only about ${n0(WI.real)}% better. The gap between your own messages may be larger or smaller.</p><div class="row"><button class="go" id="a">Write the messages</button></div>`);
+const u=()=>{S.rate=+$("#r1").value;S.lift=+$("#r2").value;S.m=+$("#r3").value;S.daily=+$("#r4").value;S.noise=+$("#r5").value;S.n=peopleEach(S.rate/100,S.lift/100,S.noise);const e=expect(S.n*S.m,S.m,S.rate/100,D.spread,S.noise),d=Math.ceil(S.n*S.m/S.daily);$("#v1").textContent=S.rate;$("#v2").textContent="+"+S.lift+"%";$("#v3").textContent=S.m;$("#v4").textContent=n0(S.daily);$("#v5").textContent=S.noise.toFixed(2);$("#o1").textContent=n0(S.n);$("#o2").textContent=n0(Math.max(7,d));$("#o3").textContent=d<7?"days, to cover a full week":"days";$("#o4").innerHTML=`The best message will look <b>${n0(e.promised)}%</b> better than the average one. Expect about <b class="good">${n0(e.delivered)}%</b> when you use it for everyone.`};for(let i=1;i<6;i++)$("#r"+i).oninput=u;u();on("#a",()=>mode("write"))}
+
+const KEEP="kites-log-v1";let LOG=null;try{LOG=JSON.parse(localStorage.getItem(KEEP))}catch{}if(!Array.isArray(LOG))LOG=D.plans.map(p=>({goal:p.goal,who:p.who,a:p.a,b:p.b,expect:p.expect,mind:p.change_mind,n:p.n}));
+const save=()=>{try{localStorage.setItem(KEEP,JSON.stringify(LOG))}catch{}};
+function csv(){const q=x=>{let s=String(x??"");if(/^[=+\-@]/.test(s))s="'"+s;return/[",\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s},head="status,goal,who,message_a,message_b,we_expect,would_change_our_mind,people_per_message,what_happened,still_unclear,try_next";return"\ufeff"+[head,...LOG.map(l=>["planned",l.goal,l.who,l.a,l.b,l.expect,l.mind,l.n,"","",""].map(q).join(","))].join("\n")+"\n"}
+function write(){const p=D.plans[0];S.n=S.n||peopleEach(S.rate/100,S.lift/100,S.noise);P(`<h2>Write two honest messages</h2><p>A message that rushes, scares or promises brings its kite down. Write in Hindi or English.</p><label class="f" for="ta">Message A</label><textarea id="ta" rows="2">${esc(p.a)}</textarea><div id="fa"></div><label class="f" for="tb">Message B</label><textarea id="tb" rows="3">${esc(p.b)}</textarea><div id="fb"></div><div class="row" style="margin-top:9px"><button id="x">Try a pushy one</button></div><label class="f" for="g">What should more people do?</label><input type="text" id="g" value="${esc(p.goal)}"><label class="f" for="h">Who gets it?</label><input type="text" id="h" value="${esc(p.who)}"><label class="f" for="e">Which one do you expect to win, and why?</label><textarea id="e" rows="2">${esc(p.expect)}</textarea><label class="f" for="c">What would change your mind?</label><input type="text" id="c" value="${esc(p.change_mind)}"><p style="margin-top:12px">Plan for <b>${n0(S.n)}</b> people for each message, from the last page.</p><div class="row"><button class="go" id="s">Add to the test log</button><button id="w">Download the log</button></div><p id="m" class="flag" role="status"></p><h3>Test log</h3><p class="soft">The first three are examples for an exam-practice app. None has been sent. Your entries stay in this browser.</p><div id="lg"></div>`);
+const u=()=>{["a","b"].forEach((k,i)=>{const v=$("#t"+k).value,x=check(v);S.bad[i]=x.length>0||!v.trim();$("#f"+k).innerHTML=!v.trim()?'<p class="flag">Write something first.</p>':x.length?x.map(q=>`<p class="flag"><b>${q.name}</b> (${q.words.map(esc).join(", ")}): ${q.why}</p>`).join(""):'<p class="fine">No pushy words found. You still need to check every fact.</p>'})};$("#ta").oninput=$("#tb").oninput=u;u();
+const list=()=>{$("#lg").innerHTML=LOG.map((l,i)=>`<div class="log"><p><b>${esc(l.goal)}</b></p><p>A: ${esc(l.a)}</p><p>B: ${esc(l.b)}</p><p class="soft">${esc(l.expect)} ${n0(l.n)} people each.</p><button data-d="${i}">Remove</button></div>`).join("")||'<p class="soft">Nothing here yet.</p>';document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{LOG.splice(+b.dataset.d,1);save();list()})};list();
+on("#x",()=>{$("#tb").value="आखिरी मौका! जल्दी करें, 100% चयन की गारंटी";u()});on("#s",()=>{if(S.bad.some(Boolean)){$("#m").textContent="Fix the messages above first.";return}$("#m").textContent="";LOG.unshift({goal:$("#g").value,who:$("#h").value,a:$("#ta").value.trim(),b:$("#tb").value.trim(),expect:$("#e").value,mind:$("#c").value,n:S.n});save();list()});
+on("#w",()=>{const v=URL.createObjectURL(new Blob([csv()],{type:"text/csv"})),a=document.createElement("a");a.href=v;a.download="test_log.csv";a.click();setTimeout(()=>URL.revokeObjectURL(v),2000)})}
+
+/* ---------- hands ---------- */
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>mode(b.dataset.m));
+const hold=new Map();let moved=0,pinch=0;const turn=(x,y)=>{CAM.to=null;CAM.yaw=clamp(CAM.yaw-x,-1.1,1.1);CAM.pitch=clamp(CAM.pitch+y,-.26,.6)},zoom=k=>{CAM.to=null;CAM.d=clamp(CAM.d*k,12,44)};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);hold.set(e.pointerId,[e.clientX,e.clientY]);moved=0};
+cv.onpointermove=e=>{const h=hold.get(e.pointerId);if(!h)return;const x=e.clientX-h[0],y=e.clientY-h[1];moved+=Math.abs(x)+Math.abs(y);hold.set(e.pointerId,[e.clientX,e.clientY]);if(hold.size===1&&moved>4)turn(x*.004,y*.003);else if(hold.size===2){const[a,b]=[...hold.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(pinch/d);pinch=d}};
+cv.onpointerup=cv.onpointercancel=e=>{hold.delete(e.pointerId);pinch=0;if(e.type==="pointerup"&&moved<6){let b=-1,m=60;KS.forEach((k,i)=>{const p=k.at&&place(k.at.x,k.at.y,k.at.z),d=p&&Math.hypot(p[0]-e.clientX,p[1]-e.clientY);if(p&&d<m){m=d;b=i}});if(b>=0){if(S.mode==="words")document.querySelector(`.list button[data-i="${b}"]`).click();else if(S.mode==="fight"&&S.round>=0&&!F&&$("#ka"))pick("ab"[b])}}};
+cv.addEventListener("wheel",e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.001))},{passive:false});
+cv.onkeydown=e=>{const k={ArrowLeft:()=>turn(.1,0),ArrowRight:()=>turn(-.1,0),ArrowUp:()=>turn(0,.05),ArrowDown:()=>turn(0,-.05),"+":()=>zoom(.9),"=":()=>zoom(.9),"-":()=>zoom(1.1)}[e.key];if(k){e.preventDefault();k()}};
+
+/* ---------- every frame ---------- */
+let last=0,slow=0,tick=0;
+function frame(ms){const now=ms/1000,dt=Math.min(.05,now-last||.016);slow=slow*.95+(now-last>.034?1:0)*.05;last=now;if(tick++>90&&slow>.7&&ratio>.6){ratio*=.85;slow=0}
+S.t+=dt;S.eve+=(S.eveTo-S.eve)*(calm?1:1-Math.exp(-dt*1.2));if(S.lamps>0)S.lamps=Math.min(1,S.lamps+dt*.4);
+if(CAM.to){const g=CAM.to,k=1-Math.exp(-dt*3);CAM.yaw+=(g.yaw-CAM.yaw)*k;CAM.pitch+=(g.pitch-CAM.pitch)*k;CAM.d+=(g.d-CAM.d)*k;CAM.t=CAM.t.map((v,i)=>v+(g.t[i]-v)*k);if(Math.abs(g.yaw-CAM.yaw)+Math.abs(g.d-CAM.d)+Math.hypot(...sub(g.t,CAM.t))<.02)CAM.to=null}
+if(F){const b=F.t;F.t+=dt;if(b<=1.5&&F.t>1.5)cut();if(!F.done&&F.t>2.9){F.done=true;reveal()}}if(TW&&TW.open<1.01)TW.open+=dt*.55;
+draw(dt);labels();requestAnimationFrame(frame)}
+window.KITES={peopleEach,expect,check,csv,S,D,CAM,mode,ask,pick,finish};mode("fight");requestAnimationFrame(frame);
+</script></body></html>
