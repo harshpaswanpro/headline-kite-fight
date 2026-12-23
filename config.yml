@@ -1,0 +1,58 @@
+archive:
+  url: https://osf.io/download/3vqmp/
+  sha256: 8368313b060f4015a0c6fb34e6d788163cee29554144aba9390b14922eb9d8ce
+  file: data/upworthy-archive-exploratory-packages-03.12.2020.csv   # 14 MB, not stored in this repository
+
+faulty: ["2013-06-25", "2014-01-10"]   # readers were not split at random in these tests, says the archive
+uneven: 0.001          # leave out a test when its readers were split this unevenly by chance less than 1 time in 1,000
+clear: 1.96            # how many noise-widths apart two messages must be to call a winner
+enough_clicks: 5       # fewer clicks than this per message: not used to measure spread
+train_share: 0.7       # the word model learns from the earliest 70% of tests and is judged on the rest
+common_words: 1200     # words the model may use
+ridge: 300             # higher = the model trusts words less
+rounds: 10             # kite fights on the page
+ties: 3                # of those, fights that were too close to call
+repeats: 2000          # resamples used for each range
+seed: 14
+
+# The honest-copy check. A message with one of these is stopped until it is rewritten or shown to be true.
+rules:
+  - name: Rush
+    why: Only say this if the deadline or limit is real, and give the date.
+    words: ["last chance", "hurry", "only today", "ends soon", "limited seats", "act now", "आखिरी मौका", "जल्दी करें", "जल्दी करो", "सिर्फ आज", "केवल आज", "सीमित सीट"]
+  - name: Promise
+    why: Nobody can promise a result in an exam.
+    words: ["guarantee", "100% selection", "sure shot", "100% result", "गारंटी", "पक्का सेलेक्शन", "पक्का चयन", "100% चयन", "शर्तिया"]
+  - name: Proof
+    why: Give the number and where it comes from, or remove it.
+    words: ["no. 1", "number 1", "#1", "best app", "everyone is", "toppers use", "नंबर 1", "नंबर वन", "सबसे अच्छा", "सभी टॉपर", "सब कर रहे"]
+  - name: Fear
+    why: Aspirants are under enough pressure. Say what the student gains.
+    words: ["you will fail", "don't fail", "regret", "फेल हो जाओगे", "फेल हो जाएंगे", "पछताओगे", "पछताएंगे"]
+
+# Three planned tests for an exam-practice app. The messages are examples and none has been sent. "rate" is a guess to be replaced with the app's own number.
+plans:
+  - goal: First practice test taken
+    who: Installed the app, no test taken yet
+    a: आज का 15 मिनट का अभ्यास तैयार है।
+    b: राजस्थान GK के 10 सवाल हल करें और देखें कि किस टॉपिक में सुधार चाहिए।
+    expect: B wins, because it says what to do and what the student gets.
+    change_mind: A gets as many taps as B.
+    rate: 0.05
+    lift: 0.2
+  - goal: Webinar joined
+    who: Took three or more tests this month
+    a: "रविवार शाम वेबिनार: CET का पेपर हल करने की रणनीति"
+    b: "रविवार शाम 45 मिनट: CET के पुराने पेपर के 20 सवाल साथ में हल करेंगे।"
+    expect: B wins, because headlines with a number did better in the archive.
+    change_mind: The number makes no clear difference.
+    rate: 0.04
+    lift: 0.25
+  - goal: App opened from a Telegram group
+    who: Exam groups whose admin has agreed
+    a: REET और CET के लिए रोज़ 15 मिनट की प्रैक्टिस।
+    b: "हवा महल किसने बनवाया? जवाब और 9 और सवाल ऐप में।"
+    expect: A wins. Question headlines lost in the archive, though those readers were not exam students.
+    change_mind: The quiz question wins with students.
+    rate: 0.03
+    lift: 0.3
