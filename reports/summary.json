@@ -1,0 +1,259 @@
+{
+ "counts": {
+  "tests": 4873,
+  "versions": 22666,
+  "views": 81024151,
+  "clicks": 1231208,
+  "faulty": 1050,
+  "uneven": 18,
+  "kept": 3805
+ },
+ "twins": {
+  "pairs": 3602,
+  "tests": 436,
+  "noise": 1.365,
+  "noise_low": 1.3,
+  "noise_high": 1.43,
+  "false_alarms": 13.8,
+  "alarm_low": 12.1,
+  "alarm_high": 15.6
+ },
+ "spread": 0.2061,
+ "winners": {
+  "sets": 2049,
+  "tests": 1990,
+  "headlines": 8895,
+  "naive": 14.6,
+  "sure": 6.3,
+  "promised": 39.1,
+  "real": 15.5
+ },
+ "second_try": {
+  "picks": 44,
+  "sets": 22,
+  "won_again": 59,
+  "first": 25,
+  "again": 5
+ },
+ "habits": [
+  {
+   "name": "Says he or she",
+   "tests": 619,
+   "change": 14.0,
+   "low": 8.2,
+   "high": 20.0,
+   "early": 15.1,
+   "late": 13.0,
+   "sure": true
+  },
+  {
+   "name": "Has a number",
+   "tests": 653,
+   "change": 6.5,
+   "low": 1.8,
+   "high": 11.4,
+   "early": 3.2,
+   "late": 9.9,
+   "sure": true
+  },
+  {
+   "name": "More than 15 words",
+   "tests": 1327,
+   "change": 5.8,
+   "low": 2.9,
+   "high": 8.8,
+   "early": 6.7,
+   "late": 4.8,
+   "sure": true
+  },
+  {
+   "name": "Hides the answer (this, why, how)",
+   "tests": 1329,
+   "change": 2.1,
+   "low": -1.1,
+   "high": 5.4,
+   "early": 1.8,
+   "late": 2.5,
+   "sure": false
+  },
+  {
+   "name": "Says you",
+   "tests": 1027,
+   "change": 0.2,
+   "low": -3.5,
+   "high": 4.2,
+   "early": 1.7,
+   "late": -1.6,
+   "sure": false
+  },
+  {
+   "name": "Two sentences",
+   "tests": 1288,
+   "change": -0.0,
+   "low": -2.9,
+   "high": 2.9,
+   "early": -0.7,
+   "late": 0.8,
+   "sure": false
+  },
+  {
+   "name": "Has a quote",
+   "tests": 365,
+   "change": -0.8,
+   "low": -6.5,
+   "high": 5.3,
+   "early": -1.7,
+   "late": 0.0,
+   "sure": false
+  },
+  {
+   "name": "Happy words",
+   "tests": 528,
+   "change": -3.3,
+   "low": -9.1,
+   "high": 2.8,
+   "early": 0.2,
+   "late": -6.7,
+   "sure": false
+  },
+  {
+   "name": "A word in CAPITALS",
+   "tests": 282,
+   "change": -5.0,
+   "low": -11.0,
+   "high": 1.5,
+   "early": -5.9,
+   "late": -2.7,
+   "sure": false
+  },
+  {
+   "name": "Ends with a question",
+   "tests": 580,
+   "change": -11.7,
+   "low": -15.9,
+   "high": -7.3,
+   "early": -11.1,
+   "late": -13.1,
+   "sure": true
+  },
+  {
+   "name": "Exclamation mark",
+   "tests": 149,
+   "change": -12.4,
+   "low": -20.7,
+   "high": -3.1,
+   "early": -8.7,
+   "late": -18.0,
+   "sure": true
+  }
+ ],
+ "guessing": {
+  "pairs": 674,
+  "tests": 276,
+  "right": 65.9,
+  "low": 61.1,
+  "high": 70.7
+ },
+ "fights": [
+  {
+   "a": "So If You Hit Your Head *Just Right* You Can Actually Become A Sociopath?",
+   "b": "They Call It 'The Empathy Network' Because This Part Of The Brain It Makes Us Care About Each Other",
+   "va": 2778,
+   "ka": 27,
+   "vb": 2819,
+   "kb": 9,
+   "best": "a",
+   "guess": "b"
+  },
+  {
+   "a": "These facts about sick days just might get your tummy turning.",
+   "b": "There's something wrong with this bar chart. It's the maddening reality behind it.",
+   "va": 1759,
+   "ka": 28,
+   "vb": 1724,
+   "kb": 13,
+   "best": "tie",
+   "guess": "b"
+  },
+  {
+   "a": "A Dog Walked Into A Classroom In Switzerland. It Just Gets Better From There.",
+   "b": "How 1 Sweet Little Guy Changed Dozens Of Kids' Lives For The Better",
+   "va": 3090,
+   "ka": 88,
+   "vb": 3032,
+   "kb": 45,
+   "best": "a",
+   "guess": "a"
+  },
+  {
+   "a": "Here's How To Change The World, One Balloon At A Time. No Joke.",
+   "b": "Google Just Came Up With A Plan That Is Going To Change The Lives Of 5-6 Billion People",
+   "va": 3148,
+   "ka": 4,
+   "vb": 3134,
+   "kb": 32,
+   "best": "b",
+   "guess": "a"
+  },
+  {
+   "a": "A Hit Singer Proves She Can Tackle Big Issues Too In Her Catchy New Music Video",
+   "b": "This Song Will Get Stuck In Your Head. And With A Music Video Like This? That's Not A Bad Thing.",
+   "va": 7124,
+   "ka": 35,
+   "vb": 7194,
+   "kb": 81,
+   "best": "b",
+   "guess": "a"
+  },
+  {
+   "a": "I Thought It Was A Typical Dog Rescue, But There Were So Many Twists I Could Hardly Take It",
+   "b": "Dozens Of A-Listers Are Hosting A Holiday Special, But Here's A Sneak Peak Of The Real Stars",
+   "va": 4221,
+   "ka": 36,
+   "vb": 4201,
+   "kb": 15,
+   "best": "a",
+   "guess": "a"
+  },
+  {
+   "a": "The Joke Ad That Shows How Dumb Some Fashion Statements Are",
+   "b": "A Joke Ad That Seems So Real, It Has People Outraged At A Popular Clothing Store",
+   "va": 3236,
+   "ka": 36,
+   "vb": 2985,
+   "kb": 58,
+   "best": "b",
+   "guess": "b"
+  },
+  {
+   "a": "Does Having Power Break Your Brain?",
+   "b": "He Did An Experiment About How People Treat Each Other When Given Power. Here's What He Found.",
+   "va": 2942,
+   "ka": 14,
+   "vb": 3038,
+   "kb": 20,
+   "best": "tie",
+   "guess": "b"
+  },
+  {
+   "a": "Brilliant PSA Has Me Laughing And Scratching My Head. Is It Really That Hard To Talk To Someone?",
+   "b": "Watch The 2nd Guy In The First 15 Seconds. Now Don't Be Anything Like Him.",
+   "va": 3763,
+   "ka": 35,
+   "vb": 3790,
+   "kb": 78,
+   "best": "b",
+   "guess": "b"
+  },
+  {
+   "a": "This Is Not A Cute Kid Video. It's A Noble Kid Video.",
+   "b": "Meet Emily. She And Her Dolly Are Getting The Haircut Of A Lifetime.",
+   "va": 3322,
+   "ka": 18,
+   "vb": 3205,
+   "kb": 16,
+   "best": "tie",
+   "guess": "a"
+  }
+ ]
+}

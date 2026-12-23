@@ -1,0 +1,12 @@
+﻿name,tests,change,low,high,early,late,sure
+Says he or she,619,14.0,8.2,20.0,15.1,13.0,True
+Has a number,653,6.5,1.8,11.4,3.2,9.9,True
+More than 15 words,1327,5.8,2.9,8.8,6.7,4.8,True
+"Hides the answer (this, why, how)",1329,2.1,-1.1,5.4,1.8,2.5,False
+Says you,1027,0.2,-3.5,4.2,1.7,-1.6,False
+Two sentences,1288,-0.0,-2.9,2.9,-0.7,0.8,False
+Has a quote,365,-0.8,-6.5,5.3,-1.7,0.0,False
+Happy words,528,-3.3,-9.1,2.8,0.2,-6.7,False
+A word in CAPITALS,282,-5.0,-11.0,1.5,-5.9,-2.7,False
+Ends with a question,580,-11.7,-15.9,-7.3,-11.1,-13.1,True
+Exclamation mark,149,-12.4,-20.7,-3.1,-8.7,-18.0,True
