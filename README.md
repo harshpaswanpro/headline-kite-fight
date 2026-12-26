@@ -1,5 +1,7 @@
 # Headline kite fight
 
+> **Did the better headline really win?** Mostly luck. About 16% of a winner's lead is likely to be real.
+
 [![tests](https://github.com/harshpaswanpro/headline-kite-fight/actions/workflows/ci.yml/badge.svg)](https://github.com/harshpaswanpro/headline-kite-fight/actions/workflows/ci.yml)
 
 You send two versions of a message and one gets more taps. Is it really better, or just lucky? I studied **3,805 real headline tests** to find out, then built a tool for planning honest message tests in Hindi and English.
@@ -88,3 +90,5 @@ The 10 fights are a random draw from later tests that the word model never saw. 
 J. Nathan Matias, Kevin Munger, Marianne Aubin Le Quere and Charles Ebersole, [*The Upworthy Research Archive, a time series of 32,487 experiments in U.S. media*](https://doi.org/10.1038/s41597-021-00934-7), Scientific Data, 2021. The archive is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and is [not stored here](data/README.md). The ten headline pairs on the page come from it.
 
 The code is under the MIT License. This is a personal practice project, not connected to Upworthy or any exam-practice app.
+
+**[See all my projects](https://harshpaswanpro.github.io/)** in one room.
